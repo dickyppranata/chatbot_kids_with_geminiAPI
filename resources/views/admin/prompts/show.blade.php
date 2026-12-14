@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Prompt - Admin AI Buddy')
+@section('title', 'Detail Prompt - Admin EDUKIDS')
 @section('page_heading', 'Detail System Prompt')
 @section('page_subheading', 'Melihat rincian teks Few-Shot System Prompt dan topik terkait')
 
@@ -35,7 +35,7 @@
 
             <div>
                 <span class="px-3 py-1.5 rounded-full bg-purple-100 text-purple-800 text-xs font-bold flex items-center gap-1">
-                    📚 Topik: {{ $prompt->topic->name ?? 'Tanpa Topik' }}
+                    <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>Topik: {{ $prompt->topic->name ?? 'Tanpa Topik' }}
                 </span>
             </div>
         </div>

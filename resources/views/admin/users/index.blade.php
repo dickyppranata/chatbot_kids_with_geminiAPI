@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Pengguna - AI Buddy Admin')
+@section('title', 'Manajemen Pengguna - EDUKIDS Admin')
 @section('page_heading', 'Manajemen Pengguna')
-@section('page_subheading', 'Kelola seluruh daftar akun siswa (10-14th) dan administrator platform')
+@section('page_subheading', 'Kelola seluruh daftar akun siswa (10-15th) dan administrator platform')
 
 @section('content')
 <div class="space-y-6 animate-fade-in">
@@ -19,9 +19,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.users.create') }}" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md shadow-terracotta/20 hover:shadow-lg transition-all no-underline inline-flex items-center gap-2">
-                <i class="bi bi-person-plus-fill text-sm"></i>
-                <span>+ Tambah Pengguna Baru</span>
+            <a href="{{ route('admin.users.create') }}" class="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors no-underline inline-flex items-center gap-2">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                <span>Tambah Pengguna</span>
             </a>
         </div>
     </div>
@@ -98,7 +98,7 @@
                             <!-- User Info -->
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-2xl {{ $user->isAdmin() ? 'bg-gradient-to-br from-red-500 to-terracotta' : 'bg-gradient-to-br from-amber-400 to-terracotta' }} flex items-center justify-center text-white font-bold text-sm shadow-sm shrink-0">
+                                    <div class="w-10 h-10 rounded-[10px] {{ $user->isAdmin() ? 'bg-admin-rail' : 'bg-primary' }} flex items-center justify-center text-white font-bold text-sm shrink-0">
                                         {{ mb_substr($user->name, 0, 1) }}
                                     </div>
                                     <div class="truncate">
@@ -120,8 +120,8 @@
                                         <i class="bi bi-shield-lock-fill"></i> Admin
                                     </span>
                                 @else
-                                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1">
-                                        🧒 Siswa (Anak)
+                                    <span class="px-2.5 py-1 rounded-[8px] bg-primary-soft text-on-primary-soft text-[11px] font-semibold inline-flex items-center gap-1">
+                                        <i class="bi bi-person" aria-hidden="true"></i> Siswa (Anak)
                                     </span>
                                 @endif
                             </td>
@@ -166,7 +166,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="p-8 text-center text-slate-400 font-medium">
-                                <div class="text-4xl mb-2">🔍</div>
+                                <div class="text-3xl mb-2 text-text-secondary"><i class="bi bi-search" aria-hidden="true"></i></div>
                                 <p>Tidak ditemukan data pengguna yang sesuai.</p>
                             </td>
                         </tr>

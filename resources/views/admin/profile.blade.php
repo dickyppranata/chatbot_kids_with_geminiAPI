@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Profil Admin - AI Buddy')
+@section('title', 'Profil Admin - EDUKIDS')
 @section('page_heading', 'Profil Saya (Administrator)')
 @section('page_subheading', 'Kelola informasi pribadi dan kata sandi akun administrator sistem')
 
@@ -18,8 +18,8 @@
     <!-- Profile Summary Header Card -->
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-terracotta to-amber-500 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-terracotta/20 shrink-0">
-                👨‍🏫
+            <div class="w-14 h-14 rounded-[12px] bg-primary text-white font-headline font-extrabold text-2xl flex items-center justify-center shrink-0">
+                {{ strtoupper(mb_substr($user->name, 0, 1)) }}
             </div>
             <div>
                 <div class="flex items-center gap-2">
@@ -116,7 +116,7 @@
                 <div class="pt-2 flex justify-end">
                     <button
                         type="submit"
-                        class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md transition-all flex items-center gap-1.5"
+                        class="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center gap-1.5"
                     >
                         <i class="bi bi-floppy-fill"></i>
                         <span>Simpan Profil</span>

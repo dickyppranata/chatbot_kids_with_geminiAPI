@@ -1,39 +1,36 @@
-<!-- Header Component (Partials) -->
-<header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/60 px-4 md:px-8 py-3.5 flex items-center justify-between transition-colors">
-    <!-- Left: Mobile Sidebar Toggle, Desktop Sidebar Toggle & Page Title -->
-    <div class="flex items-center gap-3">
-        <!-- Mobile menu toggle -->
-        <button id="mobileSidebarToggle" class="md:hidden w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition-colors" title="Buka Menu Sidebar">
-            <i class="bi bi-list text-xl"></i>
+<!-- Student Top Header Bar (Solid Surface, Crisp Border) -->
+<header
+    class="sticky top-0 z-20 bg-bg-surface border-b border-border-default px-4 md:px-6 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+        <!-- Mobile Menu Toggle (Labeled for Discoverability) -->
+        <button type="button" id="mobileSidebarToggle" aria-controls="appSidebar" aria-expanded="false"
+            class="md:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-[10px] bg-bg-canvas border border-border-strong text-text-primary hover:bg-primary-soft hover:text-on-primary-soft text-sm font-semibold transition-colors">
+            <i class="bi bi-list text-lg" aria-hidden="true"></i>
+            <span>Menu</span>
         </button>
 
-        <!-- Desktop Sidebar Toggle Button -->
-        <button id="userDesktopToggle" class="hidden md:flex w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 hover:bg-terracotta hover:text-white flex items-center justify-center transition-all shadow-sm" title="Sembunyikan / Tampilkan Sidebar">
-            <i class="bi bi-layout-sidebar-inset text-lg"></i>
+        <!-- Desktop Sidebar Collapse Toggle -->
+        <button type="button" id="userDesktopToggle" aria-controls="appSidebar" aria-expanded="true"
+            aria-label="Sembunyikan atau tampilkan sidebar" title="Sembunyikan / Tampilkan Sidebar"
+            class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-bg-canvas border border-border-default text-text-primary hover:bg-primary-soft hover:text-primary transition-colors">
+            <i class="bi bi-layout-sidebar-inset text-lg" aria-hidden="true"></i>
         </button>
 
-        <div>
-            <h2 class="font-outfit font-extrabold text-lg md:text-xl text-slate-900 flex items-center gap-2">
-                <span>Halo, <span class="text-terracotta">{{ Auth::user()->name ?? 'Teman' }}</span> 👋</span>
-            </h2>
-            <p class="text-xs text-slate-500 font-medium hidden sm:block">
-                Mari eksplorasi ilmu baru bersama Kakak AI hari ini!
+        <div class="min-w-0">
+            <p class="font-headline font-bold text-base md:text-lg text-text-primary truncate leading-tight">
+                Halo, <span class="text-primary">{{ Auth::user()->name ?? 'Siswa' }}</span>
+            </p>
+            <p class="text-xs text-text-secondary hidden sm:block truncate">
+                Pilih topik pelajaran atau lanjutkan percakapan bersama EDUKIDS.
             </p>
         </div>
     </div>
 
-    <!-- Right: Search & User Status -->
-    <div class="flex items-center gap-3">
-        <!-- Search Quick Input -->
-        <div class="relative hidden lg:block">
-            <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" placeholder="Cari topik atau materi..." class="w-60 pl-9 pr-4 py-2 bg-slate-100/80 border border-slate-200/70 rounded-full text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-terracotta transition-colors">
-        </div>
-
-        <!-- Status Indicator -->
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>AI Tutor Aktif</span>
-        </div>
+    <div class="flex items-center gap-2 shrink-0">
+        <a href="/favorites"
+            class="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] bg-bg-canvas border border-border-default text-text-primary hover:bg-primary-soft hover:text-on-primary-soft text-sm font-semibold transition-colors no-underline">
+            <i class="bi bi-bookmark-star text-accent-warm" aria-hidden="true"></i>
+            <span>Favorit</span>
+        </a>
     </div>
 </header>

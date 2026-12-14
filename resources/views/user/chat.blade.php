@@ -1,84 +1,76 @@
 @extends('layouts.app')
 
-@section('title', 'Tutor Chat - AI Buddy')
+@section('title', 'Tutor Chat - EDUKIDS')
 
 @section('content')
-<div class="flex flex-col h-[calc(100vh-100px)] md:h-[calc(100vh-90px)] max-w-5xl mx-auto">
+<div class="flex flex-col min-h-[calc(100dvh-84px)] md:h-[calc(100dvh-100px)] max-w-4xl mx-auto">
 
     <!-- Top Workspace Header Bar -->
-    <div class="bg-white/80 backdrop-blur-md border border-slate-200/60 rounded-3xl p-4 mb-3 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-center gap-3 overflow-hidden">
-            <a href="/dashboard" class="w-9 h-9 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-terracotta hover:bg-amber-50 flex items-center justify-center transition-colors shrink-0 no-underline" title="Kembali ke Dashboard">
-                <i class="bi bi-arrow-left text-lg"></i>
-            </a>
-
-            <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-amber-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl shrink-0 shadow-md shadow-terracotta/20" id="chatTopicIcon">
-                🤖
-            </div>
+    <div class="bg-bg-surface border border-border-default rounded-[12px] p-3 sm:p-4 mb-2.5 sm:mb-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden">
+            <img src="{{ asset('images/logo-bimbi.jpg') }}" alt="Logo EDUKIDS" width="38" height="38"
+                class="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] object-cover border border-border-default shrink-0" id="chatTopicIcon">
 
             <div class="truncate">
                 <div class="flex items-center gap-2">
-                    <h1 class="font-outfit font-extrabold text-base md:text-lg text-slate-900 truncate" id="chatSessionTitle">
-                        Tutor Belajar Interaktif
+                    <h1 class="font-headline font-bold text-sm sm:text-base md:text-lg text-text-primary truncate" id="chatSessionTitle">
+                        Tutor Belajar EDUKIDS
                     </h1>
-                    <span id="topicBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-terracotta font-outfit font-bold text-[11px] shrink-0">
-                        Umum
-                    </span>
+                    <span id="topicBadge" class="hidden px-2 py-0.5 rounded-[8px] bg-primary-soft text-on-primary-soft font-semibold text-xs shrink-0"></span>
                 </div>
-                <p class="text-xs text-slate-500 font-medium truncate" id="chatSessionSubtitle">
-                    Pilih topik belajar di bawah untuk mulai berdiskusi bersama Kakak AI
+                <p class="hidden sm:block text-xs text-text-secondary truncate" id="chatSessionSubtitle">
+                    Pilih topik pelajaran atau ketik pertanyaanmu di bawah.
                 </p>
             </div>
         </div>
 
-        <!-- Topic Selector Pills (Server-Side Data from $topics) -->
         @php
-            $topicEmojis = [
-                'Matematika'        => '🍕',
-                'Sains / IPA'       => '🚀',
-                'Bahasa Indonesia'  => '📚',
-                'Pengetahuan Umum'  => '🌐',
+            $topicIcons = [
+                'Matematika'        => 'bi-calculator',
+                'Sains / IPA'       => 'bi-eyedropper',
+                'Bahasa Indonesia'  => 'bi-book',
+                'Pengetahuan Umum'  => 'bi-globe2',
             ];
         @endphp
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none" id="topicSelectorPills">
-            <button onclick="selectTopic(null)" class="topic-pill active px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border shrink-0 bg-terracotta text-white border-terracotta shadow-sm" data-topic-id="all">
-                💬 Umum
-            </button>
-
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="topicSelectorPills" role="tablist" aria-label="Pilih topik pelajaran">
             @foreach($topics as $t)
-                @php $emoji = $topicEmojis[$t->name] ?? '📖'; @endphp
-                <button onclick="selectTopic({{ $t->id }})" class="topic-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border shrink-0 bg-slate-100 text-slate-700 border-slate-200 hover:bg-amber-50" data-topic-id="{{ $t->id }}">
-                    {{ $emoji }} {{ $t->name }}
+                @php $icon = $topicIcons[$t->name] ?? 'bi-journal-bookmark'; @endphp
+                <button type="button" onclick="selectTopic({{ $t->id }})" class="topic-pill inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] text-xs font-semibold transition-colors border shrink-0 bg-bg-canvas text-text-primary border-border-default hover:bg-primary-soft hover:text-on-primary-soft hover:border-primary" data-topic-id="{{ $t->id }}">
+                    <i class="bi {{ $icon }}" aria-hidden="true"></i>
+                    <span>{{ $t->name }}</span>
                 </button>
             @endforeach
         </div>
     </div>
 
     <!-- Main Chat Feed Area -->
-    <div class="flex-1 bg-white/70 backdrop-blur-md border border-slate-200/60 rounded-3xl p-4 md:p-6 shadow-sm overflow-y-auto space-y-4 font-medium text-sm scroll-smooth" id="chatFeed">
+    <div class="flex-1 bg-bg-surface border border-border-default rounded-[12px] p-3 sm:p-4 md:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 text-sm scroll-smooth" id="chatFeed">
 
-        <!-- Welcome Greeting Banner (Default) -->
-        <div id="welcomeBanner" class="py-8 px-6 text-center max-w-xl mx-auto space-y-4 animate-fade-in">
-            <div class="w-16 h-16 bg-amber-100 rounded-3xl flex items-center justify-center text-4xl mx-auto shadow-inner" id="welcomeEmoji">
-                👋
+        <!-- Empty State / Welcome Banner -->
+        <div id="welcomeBanner" class="py-6 sm:py-8 px-2 sm:px-6 text-center max-w-2xl mx-auto space-y-5">
+            <img src="{{ asset('images/maskot-bimbi.jpg') }}" alt="Maskot EDUKIDS siap membantu belajar" width="96" height="96"
+                class="w-24 h-24 rounded-[12px] object-cover border border-border-default mx-auto bg-primary-soft" id="welcomeMascot">
+            <div class="space-y-1.5">
+                <h2 class="font-headline font-bold text-xl sm:text-2xl text-text-primary" id="welcomeTitle">
+                    Mau belajar apa hari ini?
+                </h2>
+                <p class="text-text-secondary text-sm leading-relaxed max-w-lg mx-auto" id="welcomeDesc">
+                    Pilih salah satu topik pelajaran di atas, lalu klik contoh pertanyaan di bawah atau tulis soalmu sendiri.
+                </p>
             </div>
-            <h2 class="font-outfit font-extrabold text-2xl text-slate-900" id="welcomeTitle">
-                Halo, Adik Pintar!
-            </h2>
-            <p class="text-slate-600 text-sm leading-relaxed" id="welcomeDesc">
-                Aku adalah <b>Kakak AI Tutor</b> dari <b>AI Buddy</b>. Pilih topik di atas atau klik salah satu saran pertanyaan di bawah ini:
-            </p>
 
             <!-- Sample Prompt Chips -->
-            <div class="pt-2">
-                <p class="text-xs font-bold text-terracotta uppercase tracking-wider mb-3 flex items-center justify-center gap-1.5">
-                    <i class="bi bi-stars"></i> Saran Pertanyaan Topik (Database):
+            <div class="pt-1 text-left">
+                <p class="text-xs font-semibold text-text-secondary mb-2.5 text-center">
+                    Contoh pertanyaan untuk memulai:
                 </p>
-                <div class="flex flex-wrap justify-center gap-2" id="samplePromptChips">
+                <div class="grid sm:grid-cols-2 gap-2.5" id="samplePromptChips">
                     @foreach($topics as $t)
                         @foreach($t->examplePrompts->take(1) as $ep)
-                            <button onclick="sendPromptDirectly('{{ e($ep->question_text) }}')" class="px-3 py-2 rounded-full bg-white border border-slate-200/90 text-slate-800 text-xs font-bold shadow-sm hover:bg-amber-50 hover:border-amber-300 hover:text-terracotta transition-all text-left flex items-center gap-1.5">
-                                <span>💬 "{{ $ep->question_text }}"</span>
+                            <button type="button" onclick="sendPromptDirectly('{{ e($ep->question_text) }}')"
+                                class="min-h-[44px] px-3.5 py-2.5 rounded-[10px] bg-bg-canvas border border-border-default text-text-primary text-xs sm:text-sm font-medium hover:bg-primary-soft hover:border-primary hover:text-on-primary-soft transition-colors text-left flex items-center justify-between gap-2">
+                                <span>{{ $ep->question_text }}</span>
+                                <i class="bi bi-arrow-up-right text-xs text-primary shrink-0" aria-hidden="true"></i>
                             </button>
                         @endforeach
                     @endforeach
@@ -88,31 +80,34 @@
 
     </div>
 
-    <!-- Bottom Typing & Input Bar -->
-    <div class="mt-3">
+    <!-- Bottom Composer Bar (Sticky & Mobile Keyboard Safe) -->
+    <div class="sticky bottom-0 z-10 mt-2.5 sm:mt-3 pt-1 bg-bg-canvas pb-safe shrink-0">
         <!-- Error Alert -->
-        <div id="chatErrorAlert" class="hidden mb-2 px-4 py-2.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
-            <i class="bi bi-exclamation-triangle-fill text-red-500"></i>
+        <div id="chatErrorAlert" role="alert" class="hidden mb-2 px-4 py-2.5 rounded-[10px] bg-accent-warm-soft text-on-accent-warm-soft text-xs font-semibold flex items-center gap-2">
+            <i class="bi bi-exclamation-triangle-fill shrink-0" aria-hidden="true"></i>
             <span id="chatErrorText"></span>
         </div>
 
-        <form id="chatForm" class="flex items-center gap-2 bg-white/90 backdrop-blur-md border border-slate-200/80 p-2 md:p-2.5 rounded-full shadow-lg shadow-slate-200/40">
+        <form id="chatForm" class="flex items-center gap-2 bg-bg-surface border border-border-strong p-2 rounded-[12px] focus-within:border-primary transition-colors">
+            <label for="messageInput" class="sr-only">Tulis pertanyaan pelajaran</label>
             <input
                 type="text"
                 id="messageInput"
-                placeholder="Tanyakan soal atau topik pelajaran di sini..."
+                placeholder="Tulis pertanyaan pelajaranmu di sini..."
                 autocomplete="off"
                 required
-                class="flex-1 px-5 py-2.5 bg-transparent border-0 text-slate-900 text-sm font-medium placeholder:text-slate-400 focus:outline-none focus:ring-0"
+                class="flex-1 min-h-[44px] px-3.5 py-2 bg-transparent border-0 text-text-primary text-sm placeholder:text-slate-400 focus:outline-none focus:ring-0"
             >
 
             <button
                 type="submit"
                 id="sendBtn"
-                class="w-11 h-11 rounded-full bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white flex items-center justify-center shadow-md shadow-terracotta/20 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 shrink-0 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                aria-label="Kirim pesan"
+                class="min-w-[44px] min-h-[44px] px-4 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm flex items-center justify-center gap-2 transition-colors shrink-0 disabled:opacity-50"
             >
-                <i class="bi bi-send-fill text-base ml-0.5" id="sendBtnIcon"></i>
-                <svg id="sendBtnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <span class="hidden sm:inline">Kirim</span>
+                <i class="bi bi-send-fill text-sm" id="sendBtnIcon" aria-hidden="true"></i>
+                <svg id="sendBtnSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -145,6 +140,11 @@
         const chatErrorAlert = document.getElementById('chatErrorAlert');
         const chatErrorText = document.getElementById('chatErrorText');
 
+        // Default to first learning topic when starting a new chat session
+        if (!activeTopicId && !activeSessionId && allTopicsData.length > 0) {
+            activeTopicId = allTopicsData[0].id;
+        }
+
         // Apply topic selection visually if preset
         if (activeTopicId) {
             highlightTopicPill(activeTopicId);
@@ -163,6 +163,13 @@
                 chatForm.dispatchEvent(new Event('submit'));
             }, 500);
         }
+
+        // Keep composer visible above mobile on-screen keyboard
+        messageInput?.addEventListener('focus', () => {
+            setTimeout(() => {
+                messageInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 250);
+        });
 
         // Handle Form Submit
         chatForm.addEventListener('submit', async (e) => {
@@ -235,9 +242,9 @@
             document.querySelectorAll('.topic-pill').forEach(btn => {
                 const tId = btn.getAttribute('data-topic-id');
                 if ((!topicId && tId === 'all') || (topicId && parseInt(tId) === topicId)) {
-                    btn.className = 'topic-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border shrink-0 bg-terracotta text-white border-terracotta shadow-sm';
+                    btn.className = 'topic-pill inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] text-xs font-semibold transition-colors border shrink-0 bg-primary text-white border-primary';
                 } else {
-                    btn.className = 'topic-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border shrink-0 bg-slate-100 text-slate-700 border-slate-200 hover:bg-amber-50';
+                    btn.className = 'topic-pill inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] text-xs font-semibold transition-colors border shrink-0 bg-bg-canvas text-text-primary border-border-default hover:bg-primary-soft hover:text-on-primary-soft hover:border-primary';
                 }
             });
         }
@@ -245,7 +252,6 @@
         function renderExamplePrompts(topicId) {
             const container = document.getElementById('samplePromptChips');
             const welcomeTitle = document.getElementById('welcomeTitle');
-            const welcomeEmoji = document.getElementById('welcomeEmoji');
             const badge = document.getElementById('topicBadge');
 
             if (!container) return;
@@ -262,30 +268,28 @@
                 welcomeTitle.textContent = `Belajar ${currentTopic.name}`;
                 badge.textContent = currentTopic.name;
                 badge.classList.remove('hidden');
-
-                const topicEmojis = { 'Matematika': '🍕', 'Sains / IPA': '🚀', 'Bahasa Indonesia': '📚', 'Pengetahuan Umum': '🌐' };
-                welcomeEmoji.textContent = topicEmojis[currentTopic.name] || '📖';
             } else {
                 allTopicsData.forEach(t => {
                     if (t.example_prompts && t.example_prompts.length > 0) {
                         promptsToDisplay.push(t.example_prompts[0].question_text);
                     }
                 });
-                welcomeTitle.textContent = 'Halo, Adik Pintar!';
-                welcomeEmoji.textContent = '👋';
+                welcomeTitle.textContent = 'Mau belajar apa hari ini?';
                 badge.classList.add('hidden');
             }
 
             if (promptsToDisplay.length === 0) {
-                container.innerHTML = `<div class="text-slate-400 text-xs font-medium">Belum ada saran pertanyaan.</div>`;
+                container.innerHTML = `<div class="text-text-secondary text-xs font-medium col-span-2 text-center">Belum ada saran pertanyaan pada topik ini.</div>`;
                 return;
             }
 
             let html = '';
             promptsToDisplay.forEach(qText => {
                 html += `
-                    <button onclick="sendPromptDirectly('${escapeHtml(qText)}')" class="px-3 py-2 rounded-full bg-white border border-slate-200/90 text-slate-800 text-xs font-bold shadow-sm hover:bg-amber-50 hover:border-amber-300 hover:text-terracotta transition-all text-left flex items-center gap-1.5">
-                        <span>💬 "${escapeHtml(qText)}"</span>
+                    <button type="button" onclick="sendPromptDirectly('${escapeHtml(qText)}')"
+                        class="min-h-[44px] px-3.5 py-2.5 rounded-[10px] bg-bg-canvas border border-border-default text-text-primary text-xs sm:text-sm font-medium hover:bg-primary-soft hover:border-primary hover:text-on-primary-soft transition-colors text-left flex items-center justify-between gap-2">
+                        <span>${escapeHtml(qText)}</span>
+                        <i class="bi bi-arrow-up-right text-xs text-primary shrink-0" aria-hidden="true"></i>
                     </button>
                 `;
             });
@@ -362,30 +366,31 @@
 
             if (sender === 'user') {
                 wrapper.innerHTML = `
-                    <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-terracotta to-orange-600 text-white font-medium text-sm shadow-md shadow-terracotta/15 leading-relaxed">
+                    <div class="max-w-[90%] sm:max-w-[75%] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-[12px] rounded-tr-[4px] bg-primary text-white font-medium text-sm leading-relaxed break-words">
                         ${escapeHtml(text)}
                     </div>
                 `;
             } else {
-                const formattedText = formatMarkdown(text);
+                const { cleanText, quizHtml } = parseQuizWidget(text, msgId);
+                const formattedText = formatMarkdown(cleanText);
                 wrapper.innerHTML = `
-                    <div class="flex items-start gap-3 max-w-[90%] sm:max-w-[80%]">
-                        <div class="w-9 h-9 bg-gradient-to-br from-terracotta to-amber-500 rounded-2xl flex items-center justify-center text-white text-base shrink-0 shadow-md shadow-terracotta/20 mt-1">
-                            🤖
-                        </div>
-                        <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm p-4 text-slate-800 shadow-sm leading-relaxed space-y-2">
-                            <div class="text-sm font-medium font-sans prose prose-slate">
+                    <div class="flex items-start gap-2.5 sm:gap-3 max-w-[96%] sm:max-w-[82%] min-w-0">
+                        <img src="{{ asset('images/logo-bimbi.jpg') }}" alt="Avatar EDUKIDS" width="36" height="36"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] object-cover border border-border-default shrink-0 mt-0.5">
+                        <div class="bg-bg-canvas border border-border-default rounded-[12px] rounded-tl-[4px] p-3 sm:p-4 text-text-primary leading-relaxed space-y-2.5 min-w-0 flex-1">
+                            <div class="text-sm font-normal prose prose-slate max-w-none">
                                 ${formattedText}
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400 font-semibold gap-4">
+                            ${quizHtml}
+                            <div class="flex items-center justify-between flex-wrap pt-2.5 border-t border-border-default text-xs text-text-secondary gap-3">
                                 <div class="flex items-center gap-2">
-                                    <span><i class="bi bi-robot text-terracotta mr-1"></i> Kakak AI Tutor</span>
-                                    <span class="bg-slate-100 px-2 py-0.5 rounded-full">${modelUsed || 'AI Buddy'}</span>
+                                    <span class="font-semibold text-text-primary">EDUKIDS</span>
+                                    <span class="bg-bg-surface border border-border-default px-2 py-0.5 rounded-[6px] text-[11px]">${modelUsed || 'Tutor AI'}</span>
                                 </div>
                                 ${msgId ? `
-                                <button onclick="toggleFavoriteMessage(${msgId}, this)" class="flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/50 hover:border-amber-300 transition-all font-outfit" title="${isFavorite ? 'Hapus dari Favorit' : 'Simpan Jawaban Favorit'}">
-                                    <i class="bi ${isFavorite ? 'bi-star-fill text-amber-500' : 'bi-star'}"></i>
-                                    <span>Favorit</span>
+                                <button type="button" onclick="toggleFavoriteMessage(${msgId}, this)" class="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-[8px] bg-accent-warm-soft hover:bg-amber-200/70 text-on-accent-warm-soft font-semibold text-xs transition-colors" title="${isFavorite ? 'Hapus dari Favorit' : 'Simpan Jawaban Favorit'}">
+                                    <i class="bi ${isFavorite ? 'bi-bookmark-star-fill text-accent-warm' : 'bi-bookmark-star'}" aria-hidden="true"></i>
+                                    <span>${isFavorite ? 'Tersimpan' : 'Simpan Favorit'}</span>
                                 </button>
                                 ` : ''}
                             </div>
@@ -396,6 +401,154 @@
 
             chatFeed.appendChild(wrapper);
         }
+
+        function parseQuizWidget(rawText, msgId) {
+            const uid = 'quiz_' + (msgId || Date.now() + '_' + Math.floor(Math.random() * 1000));
+            const multiMatch = rawText.match(/\[KUIS\]([\s\S]*?)\[\/KUIS\]/i);
+
+            if (multiMatch) {
+                try {
+                    const items = JSON.parse(multiMatch[1].trim());
+                    if (Array.isArray(items) && items.length > 0) {
+                        const cleanText = rawText.replace(multiMatch[0], '').trim();
+                        const questionsHtml = items.map((q, i) => {
+                            const num = i + 1;
+                            const soalHtml = `<div class="text-xs sm:text-sm font-semibold text-text-primary">${num}. ${escapeHtml(q.soal || '')}</div>`;
+                            if (q.tipe === 'pg' && Array.isArray(q.opsi) && q.opsi.length > 0) {
+                                const radios = q.opsi.map(opt => `
+                                    <label class="flex items-center gap-2.5 min-h-[44px] px-3 py-2 rounded-[8px] border border-border-default bg-bg-surface hover:border-primary hover:bg-primary-soft/60 cursor-pointer transition-colors text-xs sm:text-sm text-text-primary font-medium">
+                                        <input type="radio" name="${uid}_q${i}" value="${escapeHtml(opt)}" class="text-primary accent-blue-700">
+                                        <span>${escapeHtml(opt)}</span>
+                                    </label>
+                                `).join('');
+                                return `<div class="space-y-2" data-quiz-item="${i}" data-quiz-type="pg">${soalHtml}<div class="space-y-1.5">${radios}</div></div>`;
+                            }
+                            return `
+                                <div class="space-y-1.5" data-quiz-item="${i}" data-quiz-type="uraian">
+                                    <label for="${uid}_q${i}" class="block text-xs sm:text-sm font-semibold text-text-primary">${num}. ${escapeHtml(q.soal || '')}</label>
+                                    <textarea id="${uid}_q${i}" rows="2" placeholder="Tulis jawabanmu di sini..." class="w-full rounded-[8px] border border-border-strong bg-bg-surface px-3 py-2 text-xs sm:text-sm text-text-primary focus:border-primary"></textarea>
+                                </div>
+                            `;
+                        }).join('<hr class="border-blue-200/70">');
+
+                        const quizHtml = `
+                            <div id="${uid}_box" class="mt-3 p-4 rounded-[12px] bg-primary-soft border border-blue-200 space-y-3.5">
+                                <div class="text-xs font-headline font-bold text-accent-warm flex items-center gap-1.5">
+                                    <i class="bi bi-patch-question-fill" aria-hidden="true"></i>
+                                    <span>Kuis Singkat (${items.length} Soal)</span>
+                                </div>
+                                ${questionsHtml}
+                                <button type="button" onclick="submitMultiQuiz('${uid}', ${items.length})" class="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-[10px] bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-headline font-bold transition-colors">
+                                    Kirim Semua Jawaban & Lihat Skor
+                                </button>
+                            </div>
+                        `;
+                        return { cleanText, quizHtml };
+                    }
+                } catch (e) {
+                    // Fallback jika JSON tidak valid: biarkan teks tampil normal
+                }
+            }
+
+            const pgMatch = rawText.match(/\[KUIS_PG\]([\s\S]*?)\[\/KUIS_PG\]/i);
+            const uraianMatch = rawText.match(/\[KUIS_URAIAN\]([\s\S]*?)\[\/KUIS_URAIAN\]/i);
+
+            if (pgMatch) {
+                const cleanText = rawText.replace(pgMatch[0], '').trim();
+                const options = pgMatch[1].split('\n').map(l => l.trim()).filter(Boolean);
+                if (options.length > 0) {
+                    const radiosHtml = options.map((opt, idx) => `
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-terracotta/60 hover:bg-orange-50/50 cursor-pointer transition-all text-xs sm:text-sm text-slate-700 font-medium">
+                            <input type="radio" name="${uid}" value="${escapeHtml(opt)}" class="text-terracotta focus:ring-terracotta accent-orange-600">
+                            <span>${escapeHtml(opt)}</span>
+                        </label>
+                    `).join('');
+                    const quizHtml = `
+                        <div id="${uid}_box" class="mt-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-2">
+                            <div class="text-xs font-bold text-amber-800"><i class="bi bi-ui-radios mr-1"></i> Pilih Jawabanmu:</div>
+                            <div class="space-y-1.5">${radiosHtml}</div>
+                            <button type="button" onclick="submitQuizPG('${uid}')" class="mt-1 px-3.5 py-1.5 rounded-xl bg-terracotta hover:bg-orange-600 text-white text-xs font-semibold shadow-sm transition-all">
+                                Kirim Jawaban
+                            </button>
+                        </div>
+                    `;
+                    return { cleanText, quizHtml };
+                }
+            }
+
+            if (uraianMatch) {
+                const cleanText = rawText.replace(uraianMatch[0], '').trim();
+                const placeholder = uraianMatch[1].trim() || 'Tulis jawabanmu di sini...';
+                const quizHtml = `
+                    <div id="${uid}_box" class="mt-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-2">
+                        <div class="text-xs font-bold text-amber-800"><i class="bi bi-pencil-square mr-1"></i> Tulis Jawabanmu:</div>
+                        <textarea id="${uid}_input" rows="2" placeholder="${escapeHtml(placeholder)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-terracotta"></textarea>
+                        <button type="button" onclick="submitQuizUraian('${uid}')" class="px-3.5 py-1.5 rounded-xl bg-terracotta hover:bg-orange-600 text-white text-xs font-semibold shadow-sm transition-all">
+                            Kirim Jawaban
+                        </button>
+                    </div>
+                `;
+                return { cleanText, quizHtml };
+            }
+
+            return { cleanText: rawText, quizHtml: '' };
+        }
+
+        function lockQuizBox(uid) {
+            const box = document.getElementById(uid + '_box');
+            if (!box) return;
+            box.querySelectorAll('input, textarea, button').forEach(el => el.disabled = true);
+            box.classList.add('opacity-70');
+        }
+
+        window.submitMultiQuiz = function(uid, count) {
+            const box = document.getElementById(uid + '_box');
+            if (!box) return;
+            const answers = [];
+            for (let i = 0; i < count; i++) {
+                const itemEl = box.querySelector(`[data-quiz-item="${i}"]`);
+                const type = itemEl ? itemEl.dataset.quizType : 'uraian';
+                let val = '';
+                if (type === 'pg') {
+                    const checked = box.querySelector(`input[name="${uid}_q${i}"]:checked`);
+                    val = checked ? checked.value : '';
+                } else {
+                    const ta = document.getElementById(`${uid}_q${i}`);
+                    val = ta ? ta.value.trim() : '';
+                }
+                if (!val) {
+                    alert(`Soal nomor ${i + 1} belum dijawab ya, Dek!`);
+                    return;
+                }
+                answers.push(`${i + 1}. ${val}`);
+            }
+            lockQuizBox(uid);
+            messageInput.value = 'Jawaban Kuis Saya:\n' + answers.join('\n');
+            chatForm.requestSubmit();
+        };
+
+        window.submitQuizPG = function(uid) {
+            const selected = document.querySelector(`input[name="${uid}"]:checked`);
+            if (!selected) {
+                alert('Pilih salah satu jawaban dulu ya, Dek!');
+                return;
+            }
+            lockQuizBox(uid);
+            messageInput.value = 'Jawaban saya: ' + selected.value;
+            chatForm.requestSubmit();
+        };
+
+        window.submitQuizUraian = function(uid) {
+            const input = document.getElementById(uid + '_input');
+            const val = input ? input.value.trim() : '';
+            if (!val) {
+                alert('Tulis jawabanmu dulu ya, Dek!');
+                return;
+            }
+            lockQuizBox(uid);
+            messageInput.value = 'Jawaban saya: ' + val;
+            chatForm.requestSubmit();
+        };
 
         window.toggleFavoriteMessage = async function(messageId, btnElement) {
             try {
@@ -408,11 +561,14 @@
                     const result = await res.json();
                     if (result.status === 'success') {
                         const icon = btnElement.querySelector('i');
+                        const label = btnElement.querySelector('span');
                         if (result.is_favorite) {
-                            icon.className = 'bi bi-star-fill text-amber-500';
+                            icon.className = 'bi bi-bookmark-star-fill text-accent-warm';
+                            if (label) label.textContent = 'Tersimpan';
                             btnElement.title = 'Hapus dari Favorit';
                         } else {
-                            icon.className = 'bi bi-star';
+                            icon.className = 'bi bi-bookmark-star';
+                            if (label) label.textContent = 'Simpan Favorit';
                             btnElement.title = 'Simpan Jawaban Favorit';
                         }
                     } else {
@@ -428,19 +584,14 @@
             const id = 'typing_' + Date.now();
             const wrapper = document.createElement('div');
             wrapper.id = id;
-            wrapper.className = 'flex justify-start my-2 animate-fade-in';
+            wrapper.className = 'flex justify-start my-2';
             wrapper.innerHTML = `
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 bg-amber-100 rounded-2xl flex items-center justify-center text-base shrink-0 shadow-inner">
-                        🤖
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm px-4 py-3 text-slate-500 shadow-sm flex items-center gap-1.5 text-xs font-semibold">
-                        <span>Kakak AI sedang mengetik</span>
-                        <span class="flex items-center gap-1 ml-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-bounce" style="animation-delay: 0ms"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-bounce" style="animation-delay: 150ms"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-bounce" style="animation-delay: 300ms"></span>
-                        </span>
+                <div class="flex items-center gap-3" role="status" aria-live="polite">
+                    <img src="{{ asset('images/logo-bimbi.jpg') }}" alt="Avatar EDUKIDS" width="36" height="36"
+                        class="w-9 h-9 rounded-[10px] object-cover border border-border-default shrink-0">
+                    <div class="bg-bg-canvas border border-border-default rounded-[12px] rounded-tl-[4px] px-4 py-3 text-text-secondary flex items-center gap-2 text-xs font-semibold">
+                        <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin" aria-hidden="true"></span>
+                        <span>EDUKIDS sedang menyiapkan jawaban...</span>
                     </div>
                 </div>
             `;

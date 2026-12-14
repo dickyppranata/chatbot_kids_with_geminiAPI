@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Topik - Admin AI Buddy')
+@section('title', 'Edit Topik - Admin EDUKIDS')
 @section('page_heading', 'Edit Topik Pelajaran')
 @section('page_subheading', 'Perbarui data modul materi topik pelajaran')
 
@@ -89,7 +89,7 @@
                 </a>
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                    class="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center gap-2"
                 >
                     <i class="bi bi-floppy-fill"></i>
                     <span>Simpan Perubahan</span>

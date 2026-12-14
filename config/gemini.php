@@ -17,30 +17,52 @@ return [
     'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
 
     /*
-    | Model Utama: Gemini 3.1 Flash Lite dipilih karena memiliki kuota
-    | paling besar (500 RPD / 15 RPM).
+    | Model Utama: Gemini 3.5 Flash Lite (15 RPM | 500 RPD).
     */
-    'default_model' => env('GEMINI_DEFAULT_MODEL', 'gemini-3.1-flash-lite'),
+    'default_model' => env('GEMINI_DEFAULT_MODEL', 'gemini-3.5-flash-lite'),
 
     /*
     |--------------------------------------------------------------------------
     | Model Candidates untuk Looping / Fallback Otomatis
     |--------------------------------------------------------------------------
     |
-    | Diurutkan berdasarkan batas kuota (RPM & RPD) yang aktif pada akun:
-    | 1. gemini-3.1-flash-lite (15 RPM | 500 RPD) -> Utama
-    | 2. gemini-2.5-flash-lite (10 RPM | 20 RPD)  -> Fallback 1
-    | 3. gemini-3.5-flash      (5 RPM  | 20 RPD)  -> Fallback 2
-    | 4. gemini-3-flash        (5 RPM  | 20 RPD)  -> Fallback 3
-    | 5. gemini-2.5-flash      (5 RPM  | 20 RPD)  -> Fallback 4
+    | Diurutkan dari kuota terbanyak (RPD & RPM) untuk model text-out Gemini:
+    | 1. gemini-3.5-flash-lite (15 RPM | 500 RPD) -> Utama
+    | 2. gemini-3.1-flash-lite (15 RPM | 500 RPD) -> Fallback 1
+    | 3. gemini-2.5-flash-lite (10 RPM | 20 RPD)  -> Fallback 2
+    | 4. gemini-4-hydrogen     (5 RPM  | 20 RPD)  -> Fallback 3
+    | 5. gemini-3.8-flash      (5 RPM  | 20 RPD)  -> Fallback 4
+    | 6. gemini-3.6-flash      (5 RPM  | 20 RPD)  -> Fallback 5
+    | 7. gemini-3-flash        (5 RPM  | 20 RPD)  -> Fallback 6
     |
     */
     'fallback_models' => [
+        'gemini-3.5-flash-lite',
         'gemini-3.1-flash-lite',
         'gemini-2.5-flash-lite',
-        'gemini-3.5-flash',
+        'gemini-4-hydrogen',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
         'gemini-3-flash',
-        'gemini-2.5-flash',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Batas Kuota Harian (RPD) per Model
+    |--------------------------------------------------------------------------
+    |
+    | Mengacu pada tabel Rate Limits Google AI Studio akun aktif.
+    | Digunakan untuk menampilkan pemakaian RPD per model di Dashboard Admin.
+    |
+    */
+    'model_rpd_limits' => [
+        'gemini-3.5-flash-lite' => 500,
+        'gemini-3.1-flash-lite' => 500,
+        'gemini-2.5-flash-lite' => 20,
+        'gemini-4-hydrogen'     => 20,
+        'gemini-3.8-flash'      => 20,
+        'gemini-3.6-flash'      => 20,
+        'gemini-3-flash'        => 20,
     ],
 
     /*

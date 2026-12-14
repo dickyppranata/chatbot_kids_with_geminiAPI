@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Statistik Analitik - AI Buddy Admin')
+@section('title', 'Statistik Analitik - EDUKIDS Admin')
 @section('page_heading', 'Statistik Analitik & Pemantauan API')
-@section('page_subheading', 'Pantau keaktifan percakapan siswa, distribusi minat topik pelajaran, serta estimasi kuota Gemini API')
+@section('page_subheading', 'Pantau keaktifan percakapan siswa, distribusi minat topik pelajaran, serta penggunaan token dan kuota Gemini API')
 
 @section('content')
 <div class="space-y-6 animate-fade-in">
@@ -11,7 +11,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         <!-- Card 1: Gemini API RPD Quota -->
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm space-y-3">
+        <div class="bg-white border border-slate-200 rounded-[12px] p-5 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-outfit font-bold text-slate-400 uppercase tracking-wider">Quota API Gemini (RPD)</span>
                 <div class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-bold">
@@ -24,36 +24,36 @@
                 </h3>
                 <div class="mt-2.5 space-y-1">
                     <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                        <div class="bg-gradient-to-r from-amber-500 to-terracotta h-full rounded-full transition-all duration-500" style="width: {{ max(5, $rpdPercentage) }}%"></div>
+                        <div class="bg-primary h-full rounded-full transition-all duration-300" style="width: {{ $todayApiRequests > 0 ? max(2, $rpdPercentage) : 0 }}%"></div>
                     </div>
                     <div class="flex items-center justify-between text-[10px] font-bold text-slate-500">
-                        <span>Hari ini: {{ $rpdPercentage }}%</span>
-                        <span class="text-emerald-600 font-extrabold"><i class="bi bi-shield-check"></i> Status Normal</span>
+                        <span>PT: {{ $rpdPercentage }}%</span>
+                        <span class="text-text-secondary">Gagal: {{ number_format($todayFailedAttempts) }}</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Card 2: Estimated Token Usage -->
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm space-y-3">
+        <!-- Card 2: Actual Token Usage from Gemini usageMetadata -->
+        <div class="bg-white border border-slate-200 rounded-[12px] p-5 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
-                <span class="text-[11px] font-outfit font-bold text-slate-400 uppercase tracking-wider">Estimasi Token</span>
-                <div class="w-9 h-9 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg font-bold">
+                <span class="text-[11px] font-outfit font-bold text-slate-400 uppercase tracking-wider">Token Tercatat</span>
+                <div class="w-9 h-9 rounded-2xl bg-primary-soft text-primary flex items-center justify-center text-lg font-bold">
                     <i class="bi bi-code-slash"></i>
                 </div>
             </div>
             <div>
                 <h3 class="font-outfit font-black text-2xl text-slate-900 leading-tight">
-                    {{ number_format($estimatedTokens) }} <span class="text-xs font-bold text-purple-600">Tokens</span>
+                    {{ number_format($estimatedTokens) }} <span class="text-xs font-bold text-primary">Tokens</span>
                 </h3>
                 <p class="text-[11px] font-medium text-slate-500 mt-1">
-                    Total {{ number_format($totalCharacters) }} karakter obrolan
+                    Prompt: {{ number_format($promptTokens) }} &bull; Output: {{ number_format($outputTokens) }}
                 </p>
             </div>
         </div>
 
         <!-- Card 3: Total Chat Sessions -->
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm space-y-3">
+        <div class="bg-white border border-slate-200 rounded-[12px] p-5 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-outfit font-bold text-slate-400 uppercase tracking-wider">Total Sesi Chat</span>
                 <div class="w-9 h-9 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg font-bold">
@@ -182,7 +182,7 @@
                             <td class="p-4 text-center">
                                 @if($topic->chat_sessions_count > 0)
                                     <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-                                        🔥 Aktif Ditanyakan
+                                        <i class="bi bi-graph-up-arrow mr-1" aria-hidden="true"></i>Aktif Ditanyakan
                                     </span>
                                 @else
                                     <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium">

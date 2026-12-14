@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Topik - Admin AI Buddy')
+@section('title', 'Detail Topik - Admin EDUKIDS')
 @section('page_heading', 'Detail Topik Pelajaran')
 @section('page_subheading', 'Informasi modul materi, instruksi Few-Shot Prompt AI, dan saran pertanyaan')
 
@@ -24,8 +24,8 @@
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-terracotta rounded-2xl flex items-center justify-center text-white text-3xl shadow-md">
-                    📚
+                <div class="w-14 h-14 bg-primary text-white rounded-[12px] flex items-center justify-center text-2xl shrink-0">
+                    <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
                 </div>
                 <div>
                     <h2 class="font-outfit font-extrabold text-2xl text-slate-900 tracking-tight">
@@ -86,7 +86,7 @@
         <div class="grid sm:grid-cols-2 gap-3">
             @forelse($topic->examplePrompts as $ep)
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 text-xs font-semibold text-slate-800 flex items-center gap-2">
-                    <span class="text-terracotta">💬</span>
+                    <i class="bi bi-chat-left-text text-primary" aria-hidden="true"></i>
                     <span>"{{ $ep->question_text }}"</span>
                 </div>
             @empty

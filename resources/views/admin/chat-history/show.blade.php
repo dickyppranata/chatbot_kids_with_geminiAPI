@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Transkrip Chat ' . $user->name . ' - AI Buddy Admin')
+@section('title', 'Transkrip Chat ' . $user->name . ' - EDUKIDS Admin')
 @section('page_heading', 'Riwayat Percakapan: ' . $user->name)
 @section('page_subheading', 'Memantau seluruh sesi percakapan dan transkrip interaksi siswa dengan AI Tutor')
 
@@ -26,7 +26,7 @@
     <!-- Student Profile Header Card -->
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-terracotta text-white font-black text-xl flex items-center justify-center shadow-md shrink-0">
+            <div class="w-14 h-14 rounded-[12px] bg-primary text-white font-headline font-extrabold text-xl flex items-center justify-center shrink-0">
                 {{ strtoupper(substr($user->name, 0, 2)) }}
             </div>
             <div>
@@ -57,14 +57,14 @@
                     <span class="text-[10px] font-bold text-slate-400">({{ $sessions->count() }})</span>
                 </h3>
 
-                <div class="mt-3 space-y-2 max-h-[600px] overflow-y-auto pr-1 scrollbar-none">
+                <div class="mt-3 space-y-2 max-h-[260px] lg:max-h-[600px] overflow-y-auto pr-1">
                     @forelse($sessions as $session)
                         @php $isActive = $activeSession && $activeSession->id == $session->id; @endphp
                         <div class="group relative rounded-2xl p-3.5 border transition-all duration-200 {{ $isActive ? 'bg-amber-50/80 border-terracotta shadow-sm' : 'bg-slate-50/70 border-slate-200/70 hover:bg-slate-100' }}">
                             <a href="{{ route('admin.chat-history.show', ['user' => $user->id, 'session_id' => $session->id]) }}" class="block no-underline space-y-1.5">
                                 <div class="flex items-center justify-between">
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                                        📚 {{ $session->topic->name ?? 'Topik' }}
+                                        <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>{{ $session->topic->name ?? 'Topik' }}
                                     </span>
                                     @if($session->is_pinned)
                                         <span class="text-[10px] font-bold text-amber-600 flex items-center gap-1">
@@ -84,11 +84,11 @@
                             </a>
 
                             <!-- Delete Session Button -->
-                            <form action="{{ route('admin.chat-history.destroy-session', $session->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi percakapan ini?');" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <form action="{{ route('admin.chat-history.destroy-session', $session->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi percakapan ini?');" class="absolute top-2 right-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 transition-opacity">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="p-1 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-red-500 hover:border-red-200 shadow-sm text-xs" title="Hapus Sesi Ini">
-                                    <i class="bi bi-trash3-fill"></i>
+                                <button type="submit" aria-label="Hapus sesi percakapan" class="w-9 h-9 rounded-[8px] bg-bg-surface border border-border-default text-text-secondary hover:text-red-600 hover:border-red-300 flex items-center justify-center text-xs" title="Hapus Sesi Ini">
+                                    <i class="bi bi-trash3-fill" aria-hidden="true"></i>
                                 </button>
                             </form>
                         </div>
@@ -111,7 +111,7 @@
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                                    📚 {{ $activeSession->topic->name ?? 'Topik Pelajaran' }}
+                                    <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>{{ $activeSession->topic->name ?? 'Topik Pelajaran' }}
                                 </span>
                                 <span class="text-[10px] font-semibold text-slate-400">
                                     ID Sesi #{{ $activeSession->id }}
@@ -144,24 +144,23 @@
                                             <span>•</span>
                                             <span>{{ $msg->created_at->format('H:i') }}</span>
                                         </div>
-                                        <div class="p-4 rounded-3xl rounded-tr-sm bg-gradient-to-r from-terracotta to-orange-600 text-white font-medium text-xs leading-relaxed shadow-sm">
+                                        <div class="p-3.5 rounded-[12px] rounded-tr-[4px] bg-primary text-white font-medium text-xs leading-relaxed">
                                             {{ $msg->message }}
                                         </div>
                                     </div>
                                 </div>
                             @else
-                                <!-- AI Tutor Response Bubble (Left Aligned) -->
+                                <!-- EDUKIDS Response Bubble (Left Aligned) -->
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-amber-400 to-terracotta text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md">
-                                        🤖
-                                    </div>
+                                    <img src="{{ asset('images/logo-bimbi.jpg') }}" alt="Avatar EDUKIDS" width="32" height="32"
+                                        class="w-8 h-8 rounded-[8px] object-cover border border-border-default shrink-0">
                                     <div class="max-w-xl space-y-1">
-                                        <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium">
-                                            <span class="font-bold text-slate-700">Kakak AI Tutor</span>
+                                        <div class="flex items-center gap-1.5 text-[10px] text-text-secondary font-medium">
+                                            <span class="font-bold text-text-primary">EDUKIDS</span>
                                             <span>•</span>
                                             <span>{{ $msg->created_at->format('H:i') }}</span>
                                         </div>
-                                        <div class="p-4 rounded-3xl rounded-tl-sm bg-white border border-slate-200/80 text-slate-800 font-medium text-xs leading-relaxed shadow-sm ai-msg-content">
+                                        <div class="p-3.5 rounded-[12px] rounded-tl-[4px] bg-bg-surface border border-border-default text-text-primary font-normal text-xs leading-relaxed ai-msg-content">
                                             {!! nl2br(e($msg->message)) !!}
                                         </div>
                                     </div>
@@ -183,7 +182,7 @@
                 </div>
             @else
                 <div class="bg-white border border-slate-200/80 rounded-3xl p-12 text-center text-slate-400 space-y-3">
-                    <div class="text-4xl">💬</div>
+                    <div class="text-3xl text-text-secondary"><i class="bi bi-chat-left-text" aria-hidden="true"></i></div>
                     <h3 class="font-outfit font-bold text-slate-700 text-base">Pilih Sesi Percakapan</h3>
                     <p class="text-xs max-w-sm mx-auto">Silakan pilih salah satu sesi percakapan pada daftar di sebelah kiri untuk menampilkan transkrip obrolan lengkap.</p>
                 </div>

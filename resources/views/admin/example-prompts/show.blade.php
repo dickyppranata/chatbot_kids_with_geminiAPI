@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Example Prompt - Admin AI Buddy')
+@section('title', 'Detail Example Prompt - Admin EDUKIDS')
 @section('page_heading', 'Detail Contoh Pertanyaan')
 @section('page_subheading', 'Melihat rincian teks contoh saran pertanyaan dan topik terkait')
 
@@ -35,7 +35,7 @@
 
             <div>
                 <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1">
-                    📚 Topik: {{ $examplePrompt->topic->name ?? 'Tanpa Topik' }}
+                    <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>Topik: {{ $examplePrompt->topic->name ?? 'Tanpa Topik' }}
                 </span>
             </div>
         </div>
@@ -43,7 +43,7 @@
         <div class="space-y-2">
             <h4 class="text-xs font-outfit font-bold text-slate-400 uppercase tracking-wider">Teks Pertanyaan Siswa:</h4>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold leading-relaxed shadow-sm">
-                💬 "{{ $examplePrompt->question_text }}"
+                <i class="bi bi-chat-left-text text-primary mr-1.5" aria-hidden="true"></i>"{{ $examplePrompt->question_text }}"
             </div>
         </div>
 

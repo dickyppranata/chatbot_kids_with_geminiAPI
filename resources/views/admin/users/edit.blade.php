@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Pengguna - Admin AI Buddy')
+@section('title', 'Edit Pengguna - Admin EDUKIDS')
 @section('page_heading', 'Edit Data Pengguna')
 @section('page_subheading', 'Perbarui informasi profil dan hak akses pengguna sistem')
 
@@ -78,8 +78,8 @@
                     required
                     class="w-full px-4 py-3 bg-slate-50 border {{ $errors->has('role') ? 'border-red-400' : 'border-slate-200' }} rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors"
                 >
-                    <option value="anak" {{ old('role', $user->role) === 'anak' ? 'selected' : '' }}>🧒 Anak / Siswa (10-14 Tahun)</option>
-                    <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>👨‍🏫 Administrator (Control Panel)</option>
+                    <option value="anak" {{ old('role', $user->role) === 'anak' ? 'selected' : '' }}>Anak / Siswa (10-15 Tahun)</option>
+                    <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Administrator (Panel Pengelola)</option>
                 </select>
                 @error('role')
                     <p class="text-xs text-red-500 font-medium pl-1">{{ $message }}</p>
@@ -110,7 +110,7 @@
                 </a>
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                    class="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center gap-2"
                 >
                     <i class="bi bi-floppy-fill"></i>
                     <span>Simpan Perubahan</span>

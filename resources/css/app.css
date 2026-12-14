@@ -6,13 +6,100 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-outfit: 'Outfit', sans-serif;
-    --color-brand-purple: #7c3aed;
-    --color-brand-teal: #06b6d4;
-    --color-brand-amber: #f59e0b;
-    --color-terracotta: #c2410c;
-    --color-terracotta-hover: #9a3412;
-    --color-mustard: #eab308;
-    --color-cream-bg: #fff7e6;
+    /* Typography: Plus Jakarta Sans (headings) + Source Sans 3 (body) */
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-outfit: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Bimbi Core Palette (WCAG AA verified) */
+    --color-bg-canvas: #F8FAFC;
+    --color-bg-surface: #FFFFFF;
+    --color-border-default: #E2E8F0;
+    --color-border-strong: #CBD5E1;
+
+    --color-primary: #1D4ED8;
+    --color-primary-hover: #1E40AF;
+    --color-primary-brand: #2563EB;
+    --color-primary-soft: #EFF6FF;
+    --color-on-primary-soft: #1E3A8A;
+
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+
+    --color-accent-warm: #B45309;
+    --color-accent-warm-soft: #FEF3C7;
+    --color-on-accent-warm-soft: #92400E;
+
+    --color-admin-rail: #0F172A;
+
+    /* Legacy token aliases mapped to Bimbi palette for seamless sub-page parity */
+    --color-terracotta: #1D4ED8;
+    --color-terracotta-hover: #1E40AF;
+    --color-cream-bg: #F8FAFC;
+    --color-brand-purple: #1E40AF;
+    --color-brand-teal: #2563EB;
+    --color-brand-amber: #B45309;
+    --color-mustard: #B45309;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        overflow-x: clip;
+    }
+
+    /* R-03: Prevent long tokens, URLs, or equations from causing mobile horizontal overflow */
+    .prose,
+    .ai-msg-content,
+    .fav-answer-content {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* R-39: Interaction affordances */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='radio']:not(:disabled),
+    input[type='checkbox']:not(:disabled),
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    /* R-32: Accessible high-contrast keyboard focus ring */
+    :focus-visible {
+        outline: 2px solid #1D4ED8;
+        outline-offset: 2px;
+    }
+}
+
+.pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* R-39: Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

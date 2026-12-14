@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Prompt Baru - Admin AI Buddy')
+@section('title', 'Tambah Prompt Baru - Admin EDUKIDS')
 @section('page_heading', 'Tambah Few-Shot Prompt')
 @section('page_subheading', 'Buat instruksi Few-Shot System Prompt baru untuk membimbing karakter AI Tutor')
 
@@ -44,7 +44,7 @@
                     <option value="">-- Pilih Topik Pelajaran --</option>
                     @foreach($topics as $topic)
                         <option value="{{ $topic->id }}" {{ old('topic_id') == $topic->id ? 'selected' : '' }}>
-                            📚 {{ $topic->name }} (slug: {{ $topic->slug }})
+                            {{ $topic->name }} (slug: {{ $topic->slug }})
                         </option>
                     @endforeach
                 </select>
@@ -59,7 +59,7 @@
                     <label for="prompt_text" class="block text-xs font-outfit font-bold text-slate-700">
                         <i class="bi bi-code-square text-terracotta mr-1"></i> Teks Few-Shot System Prompt
                     </label>
-                    <span class="text-[11px] text-purple-600 font-semibold">💡 Tips: Berikan contoh percakapan konkret (Few-Shot)</span>
+                    <span class="text-[11px] text-primary font-semibold inline-flex items-center gap-1"><i class="bi bi-lightbulb" aria-hidden="true"></i> Tips: Berikan contoh percakapan konkret (Few-Shot)</span>
                 </div>
 
                 <textarea
@@ -94,7 +94,7 @@
                 </a>
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                    class="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center gap-2"
                 >
                     <i class="bi bi-check-circle-fill"></i>
                     <span>Simpan System Prompt</span>

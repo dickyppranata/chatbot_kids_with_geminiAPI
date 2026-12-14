@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Topik - AI Buddy Admin')
+@section('title', 'Manajemen Topik - EDUKIDS Admin')
 @section('page_heading', 'Manajemen Topik Pelajaran')
 @section('page_subheading', 'Kelola modul topik pelajaran (Matematika, Sains, Bahasa, dll.) dan kuis instruksi AI Tutor')
 
@@ -19,9 +19,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.topics.create') }}" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md shadow-terracotta/20 hover:shadow-lg transition-all no-underline inline-flex items-center gap-2">
-                <i class="bi bi-plus-circle-fill text-sm"></i>
-                <span>+ Tambah Topik Baru</span>
+            <a href="{{ route('admin.topics.create') }}" class="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors no-underline inline-flex items-center gap-2">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Tambah Topik</span>
             </a>
         </div>
     </div>
@@ -80,22 +80,22 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @php
-                        $topicEmojis = [
-                            'matematika'        => '🍕',
-                            'sains-ipa'         => '🚀',
-                            'bahasa-indonesia'  => '📚',
-                            'pengetahuan-umum'  => '🌐',
+                        $topicIcons = [
+                            'matematika'        => 'bi-calculator',
+                            'sains-ipa'         => 'bi-eyedropper',
+                            'bahasa-indonesia'  => 'bi-book',
+                            'pengetahuan-umum'  => 'bi-globe2',
                         ];
                     @endphp
 
                     @forelse($topics as $topic)
-                        @php $emoji = $topicEmojis[$topic->slug] ?? '📖'; @endphp
+                        @php $icon = $topicIcons[$topic->slug] ?? 'bi-journal-bookmark'; @endphp
                         <tr class="hover:bg-slate-50/80 transition-colors">
                             <!-- Topic Info -->
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-2xl bg-amber-100 flex items-center justify-center text-xl shrink-0 shadow-inner">
-                                        {{ $emoji }}
+                                    <div class="w-10 h-10 rounded-[10px] bg-primary-soft text-primary flex items-center justify-center text-lg shrink-0">
+                                        <i class="bi {{ $icon }}" aria-hidden="true"></i>
                                     </div>
                                     <div class="truncate">
                                         <a href="{{ route('admin.topics.show', $topic->id) }}" class="font-outfit font-bold text-sm text-slate-900 hover:text-terracotta transition-colors no-underline">
@@ -160,7 +160,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="p-8 text-center text-slate-400 font-medium">
-                                <div class="text-4xl mb-2">📚</div>
+                                <div class="text-3xl mb-2 text-text-secondary"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></div>
                                 <p>Belum ada topik pelajaran dalam sistem.</p>
                             </td>
                         </tr>

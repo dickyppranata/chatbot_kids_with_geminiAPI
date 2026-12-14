@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use App\Models\Favorite;
+use App\Models\GeminiUsageLog;
 use App\Models\Topic;
 use App\Models\User;
 use Carbon\Carbon;
@@ -22,19 +23,43 @@ class StatisticsController extends Controller
     {
         $today = Carbon::today();
 
-        // 1. Penggunaan API Gemini (Requests Per Day / RPD)
-        // Setiap pesan balasan bot merupakan 1 panggilan API Gemini
-        $todayApiRequests = ChatMessage::where('sender_type', 'bot')
-            ->whereDate('created_at', $today)
-            ->count();
+        // 1. Penggunaan API Gemini Asli dari gemini_usage_logs (Reset Pacific Time)
+        $modelRpdLimits = config('gemini.model_rpd_limits', [
+            'gemini-3.5-flash-lite' => 500,
+            'gemini-3.1-flash-lite' => 500,
+        ]);
 
-        $dailyRpdLimit = 1500; // Standar Tier Gratis Gemini API (1.500 RPD)
-        $rpdPercentage = min(100, round(($todayApiRequests / $dailyRpdLimit) * 100, 1));
+        $usageByModel = GeminiUsageLog::todayQuotaWindow()
+            ->billable()
+            ->selectRaw('model, COUNT(*) as used_count')
+            ->groupBy('model')
+            ->pluck('used_count', 'model');
 
-        // 2. Estimasi Token & Karakter
-        // Perhitungan: 1 Token ≈ 4 Karakter
-        $totalCharacters = ChatMessage::all()->sum(fn($m) => strlen($m->message));
-        $estimatedTokens = round($totalCharacters / 4);
+        $modelUsageBreakdown = [];
+        foreach ($modelRpdLimits as $modelName => $limit) {
+            $used = (int) ($usageByModel[$modelName] ?? 0);
+            $modelUsageBreakdown[] = [
+                'model' => $modelName,
+                'used' => $used,
+                'limit' => $limit,
+                'percentage' => $limit > 0 ? min(100, round(($used / $limit) * 100, 1)) : 0,
+            ];
+        }
+
+        $todayApiRequests = (int) $usageByModel->sum();
+        $todayFailedAttempts = GeminiUsageLog::todayQuotaWindow()->where('status', 'failed')->count();
+        $dailyRpdLimit = (int) array_sum($modelRpdLimits);
+        $rpdPercentage = $dailyRpdLimit > 0 ? min(100, round(($todayApiRequests / $dailyRpdLimit) * 100, 1)) : 0;
+
+        // 2. Total Token Asli dari usageMetadata Gemini API
+        $tokenTotals = GeminiUsageLog::billable()
+            ->selectRaw('COALESCE(SUM(prompt_tokens), 0) as prompt_tokens, COALESCE(SUM(output_tokens), 0) as output_tokens, COALESCE(SUM(total_tokens), 0) as total_tokens')
+            ->first();
+
+        $promptTokens = (int) ($tokenTotals->prompt_tokens ?? 0);
+        $outputTokens = (int) ($tokenTotals->output_tokens ?? 0);
+        $estimatedTokens = (int) ($tokenTotals->total_tokens ?? 0);
+        $totalCharacters = ChatMessage::query()->pluck('message')->sum(fn ($m) => mb_strlen($m ?? ''));
 
         // 3. Tren Percakapan 7 Hari Terakhir (Line Chart)
         $trendDates = [];
@@ -59,8 +84,12 @@ class StatisticsController extends Controller
 
         return view('admin.statistics', compact(
             'todayApiRequests',
+            'todayFailedAttempts',
             'dailyRpdLimit',
             'rpdPercentage',
+            'modelUsageBreakdown',
+            'promptTokens',
+            'outputTokens',
             'totalCharacters',
             'estimatedTokens',
             'trendDates',

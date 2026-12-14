@@ -42,7 +42,7 @@ class AuthController extends Controller
                 return redirect()->intended('/admin/dashboard');
             }
 
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/chat');
         }
 
         return back()->withErrors([
@@ -86,7 +86,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/dashboard');
+        return redirect('/chat');
     }
 
     /**

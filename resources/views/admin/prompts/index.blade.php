@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Prompt - AI Buddy Admin')
+@section('title', 'Manajemen Prompt - EDUKIDS Admin')
 @section('page_heading', 'Manajemen Few-Shot System Prompts')
 @section('page_subheading', 'Kelola instruksi konteks dan karakter Few-Shot AI Tutor untuk setiap topik pelajaran')
 
@@ -19,9 +19,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.prompts.create') }}" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md shadow-terracotta/20 hover:shadow-lg transition-all no-underline inline-flex items-center gap-2">
-                <i class="bi bi-plus-circle-fill text-sm"></i>
-                <span>+ Tambah Prompt Baru</span>
+            <a href="{{ route('admin.prompts.create') }}" class="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors no-underline inline-flex items-center gap-2">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Tambah Prompt</span>
             </a>
         </div>
     </div>
@@ -101,7 +101,7 @@
                             <td class="p-4">
                                 <span class="text-[10px] font-bold text-slate-400 block">ID #{{ $prompt->id }}</span>
                                 <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-[11px] inline-block mt-1">
-                                    📚 {{ $prompt->topic->name ?? 'Tanpa Topik' }}
+                                    <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>{{ $prompt->topic->name ?? 'Tanpa Topik' }}
                                 </span>
                             </td>
 
@@ -144,7 +144,7 @@
                     @empty
                         <tr>
                             <td colspan="4" class="p-8 text-center text-slate-400 font-medium">
-                                <div class="text-4xl mb-2">💡</div>
+                                <div class="text-3xl mb-2 text-text-secondary"><i class="bi bi-sliders" aria-hidden="true"></i></div>
                                 <p>Belum ada Few-Shot prompt tersimpan dalam sistem.</p>
                             </td>
                         </tr>

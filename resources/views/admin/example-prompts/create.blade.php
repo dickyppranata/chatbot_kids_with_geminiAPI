@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Example Prompt - Admin AI Buddy')
+@section('title', 'Tambah Example Prompt - Admin EDUKIDS')
 @section('page_heading', 'Tambah Contoh Pertanyaan')
 @section('page_subheading', 'Buat contoh saran pertanyaan baru per topik untuk memudahkan siswa memulai diskusi')
 
@@ -44,7 +44,7 @@
                     <option value="">-- Pilih Topik Pelajaran --</option>
                     @foreach($topics as $topic)
                         <option value="{{ $topic->id }}" {{ old('topic_id') == $topic->id ? 'selected' : '' }}>
-                            📚 {{ $topic->name }} (slug: {{ $topic->slug }})
+                            {{ $topic->name }} (slug: {{ $topic->slug }})
                         </option>
                     @endforeach
                 </select>
@@ -79,7 +79,7 @@
                 </a>
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                    class="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center gap-2"
                 >
                     <i class="bi bi-check-circle-fill"></i>
                     <span>Simpan Contoh Pertanyaan</span>

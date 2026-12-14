@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Riwayat Percakapan Siswa - AI Buddy Admin')
+@section('title', 'Riwayat Percakapan Siswa - EDUKIDS Admin')
 @section('page_heading', 'Riwayat Percakapan Siswa')
 @section('page_subheading', 'Pantau aktivitas dan konsultasi belajar siswa dengan AI Tutor berdasarkan pengelompokan pengguna')
 
@@ -72,7 +72,7 @@
                     <option value="">Semua Topik Pelajaran</option>
                     @foreach($topics as $topic)
                         <option value="{{ $topic->id }}" {{ request('topic_id') == $topic->id ? 'selected' : '' }}>
-                            📚 {{ $topic->name }}
+                            {{ $topic->name }}
                         </option>
                     @endforeach
                 </select>
@@ -122,7 +122,7 @@
                             <!-- Student Profile Info -->
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-terracotta text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-inner">
+                                    <div class="w-10 h-10 rounded-[10px] bg-primary text-white font-bold flex items-center justify-center text-xs shrink-0">
                                         {{ $initials }}
                                     </div>
                                     <div class="truncate">
@@ -167,8 +167,8 @@
                             <!-- Latest Topic Badge -->
                             <td class="p-4">
                                 @if($latestSession && $latestSession->topic)
-                                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px] inline-block">
-                                        📚 {{ $latestSession->topic->name }}
+                                    <span class="px-2.5 py-1 rounded-[8px] bg-primary-soft text-on-primary-soft font-semibold text-[11px] inline-flex items-center gap-1">
+                                        <i class="bi bi-journal-bookmark" aria-hidden="true"></i> {{ $latestSession->topic->name }}
                                     </span>
                                 @else
                                     <span class="text-slate-400 italic text-[11px]">-</span>
@@ -186,7 +186,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="p-8 text-center text-slate-400 font-medium">
-                                <div class="text-4xl mb-2">💬</div>
+                                <div class="text-3xl mb-2 text-text-secondary"><i class="bi bi-chat-left-text" aria-hidden="true"></i></div>
                                 <p>Tidak ada riwayat percakapan siswa yang sesuai pencarian.</p>
                             </td>
                         </tr>

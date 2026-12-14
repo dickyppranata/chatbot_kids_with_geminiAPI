@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Example Prompts - AI Buddy Admin')
+@section('title', 'Example Prompts - EDUKIDS Admin')
 @section('page_heading', 'Manajemen Example Prompts (Saran Pertanyaan)')
-@section('page_subheading', 'Kelola contoh saran pertanyaan per topik yang tampil pada dashboard & chat siswa')
+@section('page_subheading', 'Kelola contoh saran pertanyaan per topik yang tampil pada ruang chat siswa')
 
 @section('content')
 <div class="space-y-6 animate-fade-in">
@@ -19,9 +19,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.example-prompts.create') }}" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-terracotta to-orange-600 hover:from-terracotta-hover hover:to-orange-700 text-white font-outfit font-bold text-xs shadow-md shadow-terracotta/20 hover:shadow-lg transition-all no-underline inline-flex items-center gap-2">
-                <i class="bi bi-plus-circle-fill text-sm"></i>
-                <span>+ Tambah Contoh Pertanyaan</span>
+            <a href="{{ route('admin.example-prompts.create') }}" class="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors no-underline inline-flex items-center gap-2">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Tambah Contoh</span>
             </a>
         </div>
     </div>
@@ -101,14 +101,14 @@
                             <td class="p-4 whitespace-nowrap">
                                 <span class="text-[10px] font-bold text-slate-400 block">ID #{{ $ep->id }}</span>
                                 <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] inline-block mt-1">
-                                    📚 {{ $ep->topic->name ?? 'Tanpa Topik' }}
+                                    <i class="bi bi-journal-bookmark mr-1" aria-hidden="true"></i>{{ $ep->topic->name ?? 'Tanpa Topik' }}
                                 </span>
                             </td>
 
                             <!-- Question Text Chip -->
                             <td class="p-4">
                                 <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200/60 text-xs font-semibold text-slate-800 leading-relaxed inline-flex items-center gap-2">
-                                    <span class="text-terracotta">💬</span>
+                                    <i class="bi bi-chat-left-text text-primary" aria-hidden="true"></i>
                                     <span>"{{ $ep->question_text }}"</span>
                                 </div>
                             </td>
@@ -145,7 +145,7 @@
                     @empty
                         <tr>
                             <td colspan="4" class="p-8 text-center text-slate-400 font-medium">
-                                <div class="text-4xl mb-2">💬</div>
+                                <div class="text-3xl mb-2 text-text-secondary"><i class="bi bi-chat-quote" aria-hidden="true"></i></div>
                                 <p>Belum ada contoh pertanyaan tersimpan dalam sistem.</p>
                             </td>
                         </tr>

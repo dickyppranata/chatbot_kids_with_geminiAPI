@@ -1,56 +1,50 @@
 @extends('layouts.app')
 
-@section('title', 'Profil Saya - AI Buddy')
+@section('title', 'Profil Saya - EDUKIDS')
 
 @section('content')
-    <div class="max-w-4xl mx-auto space-y-6 animate-fade-in">
-        <!-- Header Page -->
-        <div
-            class="bg-gradient-to-r from-terracotta/10 via-amber-500/10 to-transparent border border-terracotta/20 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="max-w-4xl mx-auto space-y-6">
+        <!-- Page Header -->
+        <div class="bg-bg-surface border border-border-default rounded-[12px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-                <div
-                    class="w-16 h-16 bg-gradient-to-br from-terracotta to-amber-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-md font-extrabold font-outfit">
-                    {{ mb_substr($user->name, 0, 1) }}
+                <div class="w-14 h-14 bg-primary text-white rounded-[12px] flex items-center justify-center text-2xl font-headline font-extrabold shrink-0">
+                    {{ strtoupper(mb_substr($user->name, 0, 1)) }}
                 </div>
                 <div>
-                    <h2 class="font-outfit font-extrabold text-2xl text-slate-900 tracking-tight">
+                    <h1 class="font-headline font-bold text-2xl text-text-primary">
                         Pengaturan Profil
-                    </h2>
-                    <p class="text-sm font-semibold text-slate-500 mt-1">
+                    </h1>
+                    <p class="text-sm text-text-secondary mt-0.5">
                         Kelola informasi akun dan kata sandi belajarmu di sini.
                     </p>
                 </div>
             </div>
-            <div>
-                <span class="px-4 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">
-                    Role: {{ $user->role ?? 'anak' }}
-                </span>
-            </div>
+            <span class="inline-flex items-center px-3 py-1.5 rounded-[8px] bg-primary-soft text-on-primary-soft text-xs font-semibold capitalize self-start sm:self-center">
+                Peran: {{ $user->role ?? 'anak' }}
+            </span>
         </div>
 
-        <!-- Alert Notifications -->
+        <!-- Alerts -->
         @if(session('success'))
-            <div
-                class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium flex items-center gap-2">
-                <i class="bi bi-check-circle-fill text-emerald-500"></i>
+            <div role="status" class="px-4 py-3 rounded-[10px] bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2">
+                <i class="bi bi-check-circle-fill shrink-0" aria-hidden="true"></i>
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
         @if($errors->any())
-            <div
-                class="px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2">
-                <i class="bi bi-exclamation-triangle-fill text-red-500"></i>
+            <div role="alert" class="px-4 py-3 rounded-[10px] bg-accent-warm-soft text-on-accent-warm-soft text-sm font-medium flex items-center gap-2">
+                <i class="bi bi-exclamation-triangle-fill shrink-0" aria-hidden="true"></i>
                 <span>{{ $errors->first() }}</span>
             </div>
         @endif
 
         <div class="grid md:grid-cols-2 gap-6">
             <!-- 1. Edit Profile Form -->
-            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm space-y-4">
-                <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
-                    <i class="bi bi-person-gear text-terracotta text-xl"></i>
-                    <h3 class="font-outfit font-extrabold text-lg text-slate-900">Informasi Pengguna</h3>
+            <section class="bg-bg-surface border border-border-default rounded-[12px] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2 pb-3 border-b border-border-default">
+                    <i class="bi bi-person-gear text-primary text-lg" aria-hidden="true"></i>
+                    <h2 class="font-headline font-bold text-lg text-text-primary">Informasi Pengguna</h2>
                 </div>
 
                 <form action="/profile" method="POST" class="space-y-4">
@@ -58,36 +52,36 @@
                     @method('PUT')
 
                     <div class="space-y-1.5">
-                        <label for="name" class="block text-xs font-outfit font-bold text-slate-700">Nama Lengkap</label>
+                        <label for="name" class="block text-sm font-semibold text-text-primary">Nama Lengkap</label>
                         <input type="text" name="name" id="name" required value="{{ old('name', $user->name) }}"
-                            class="w-full px-4 py-3 bg-slate-50 border {{ $errors->has('name') ? 'border-red-400' : 'border-slate-200' }} rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors">
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-bg-canvas border {{ $errors->has('name') ? 'border-red-500' : 'border-border-strong' }} rounded-[8px] text-sm text-text-primary focus:border-primary transition-colors">
                         @error('name')
-                            <p class="text-xs text-red-500 font-medium pl-1">{{ $message }}</p>
+                            <p class="text-xs text-red-700 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="email" class="block text-xs font-outfit font-bold text-slate-700">Alamat Email</label>
+                        <label for="email" class="block text-sm font-semibold text-text-primary">Alamat Email</label>
                         <input type="email" name="email" id="email" required value="{{ old('email', $user->email) }}"
-                            class="w-full px-4 py-3 bg-slate-50 border {{ $errors->has('email') ? 'border-red-400' : 'border-slate-200' }} rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors">
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-bg-canvas border {{ $errors->has('email') ? 'border-red-500' : 'border-border-strong' }} rounded-[8px] text-sm text-text-primary focus:border-primary transition-colors">
                         @error('email')
-                            <p class="text-xs text-red-500 font-medium pl-1">{{ $message }}</p>
+                            <p class="text-xs text-red-700 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracotta-hover text-white font-outfit font-bold text-xs shadow-md transition-all duration-200 flex items-center justify-center gap-2">
-                        <i class="bi bi-floppy-fill"></i>
+                        class="w-full min-h-[44px] px-4 py-2.5 rounded-[10px] bg-primary hover:bg-primary-hover text-white font-headline font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="bi bi-check2" aria-hidden="true"></i>
                         <span>Simpan Perubahan</span>
                     </button>
                 </form>
-            </div>
+            </section>
 
             <!-- 2. Change Password Form -->
-            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm space-y-4">
-                <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
-                    <i class="bi bi-shield-lock-fill text-amber-500 text-xl"></i>
-                    <h3 class="font-outfit font-extrabold text-lg text-slate-900">Ubah Password</h3>
+            <section class="bg-bg-surface border border-border-default rounded-[12px] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2 pb-3 border-b border-border-default">
+                    <i class="bi bi-shield-lock text-primary text-lg" aria-hidden="true"></i>
+                    <h2 class="font-headline font-bold text-lg text-text-primary">Ubah Kata Sandi</h2>
                 </div>
 
                 <form action="/profile/password" method="POST" class="space-y-4">
@@ -95,39 +89,36 @@
                     @method('PUT')
 
                     <div class="space-y-1.5">
-                        <label for="current_password" class="block text-xs font-outfit font-bold text-slate-700">Password
-                            Saat Ini</label>
+                        <label for="current_password" class="block text-sm font-semibold text-text-primary">Kata Sandi Saat Ini</label>
                         <input type="password" name="current_password" id="current_password" required
-                            class="w-full px-4 py-3 bg-slate-50 border {{ $errors->has('current_password') ? 'border-red-400' : 'border-slate-200' }} rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors">
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-bg-canvas border {{ $errors->has('current_password') ? 'border-red-500' : 'border-border-strong' }} rounded-[8px] text-sm text-text-primary focus:border-primary transition-colors">
                         @error('current_password')
-                            <p class="text-xs text-red-500 font-medium pl-1">{{ $message }}</p>
+                            <p class="text-xs text-red-700 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="password" class="block text-xs font-outfit font-bold text-slate-700">Password
-                            Baru</label>
+                        <label for="password" class="block text-sm font-semibold text-text-primary">Kata Sandi Baru</label>
                         <input type="password" name="password" id="password" required placeholder="Minimal 6 karakter"
-                            class="w-full px-4 py-3 bg-slate-50 border {{ $errors->has('password') ? 'border-red-400' : 'border-slate-200' }} rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors">
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-bg-canvas border {{ $errors->has('password') ? 'border-red-500' : 'border-border-strong' }} rounded-[8px] text-sm text-text-primary focus:border-primary transition-colors">
                         @error('password')
-                            <p class="text-xs text-red-500 font-medium pl-1">{{ $message }}</p>
+                            <p class="text-xs text-red-700 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="password_confirmation"
-                            class="block text-xs font-outfit font-bold text-slate-700">Konfirmasi Password Baru</label>
+                        <label for="password_confirmation" class="block text-sm font-semibold text-text-primary">Konfirmasi Kata Sandi Baru</label>
                         <input type="password" name="password_confirmation" id="password_confirmation" required
-                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-terracotta transition-colors">
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-bg-canvas border border-border-strong rounded-[8px] text-sm text-text-primary focus:border-primary transition-colors">
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-outfit font-bold text-xs shadow-md transition-all duration-200 flex items-center justify-center gap-2">
-                        <i class="bi bi-key-fill"></i>
-                        <span>Ubah Password</span>
+                        class="w-full min-h-[44px] px-4 py-2.5 rounded-[10px] bg-admin-rail hover:bg-slate-800 text-white font-headline font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="bi bi-key" aria-hidden="true"></i>
+                        <span>Perbarui Kata Sandi</span>
                     </button>
                 </form>
-            </div>
+            </section>
         </div>
     </div>
 @endsection

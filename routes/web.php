@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\ChatController;
-use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\FavoriteController;
 use App\Http\Controllers\Web\ProfileController;
 use App\Http\Controllers\Web\TopicController;
@@ -44,8 +43,14 @@ Route::middleware('auth')->group(function () {
     // --- Logout ---
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // --- Dashboard (Server-Side Rendered) ---
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // --- Redirect legacy /dashboard ke halaman utama masing-masing role ---
+    Route::get('/dashboard', function () {
+        if (auth()->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('chat');
+    })->name('dashboard');
 
     // --- Chat (View + AJAX Endpoints) ---
     Route::get('/chat',                       [ChatController::class, 'index'])->name('chat');

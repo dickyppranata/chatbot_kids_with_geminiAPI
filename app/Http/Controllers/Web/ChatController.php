@@ -89,7 +89,13 @@ class ChatController extends Controller
 
         // Panggil Gemini API
         try {
-            $aiResponse = $this->geminiService->sendMessage($userMsg, $history, $customSystemPrompt);
+            $aiResponse = $this->geminiService->sendMessage(
+                $userMsg,
+                $history,
+                $customSystemPrompt,
+                $user->id,
+                $session->id
+            );
             $botReply   = $aiResponse['text'];
             $modelUsed  = $aiResponse['model'];
         } catch (\Exception $e) {
